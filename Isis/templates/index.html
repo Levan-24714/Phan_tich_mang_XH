@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Iris Prediction</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow">
+                <div class="card-body">
+                    <h3 class="text-center mb-4">🌸 Iris Flower Prediction</h3>
+
+                    <form id="predict-form">
+                        <div class="mb-3">
+                            <label class="form-label">Sepal Length</label>
+                            <input type="number" step="any" class="form-control" id="f1" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Sepal Width</label>
+                            <input type="number" step="any" class="form-control" id="f2" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Petal Length</label>
+                            <input type="number" step="any" class="form-control" id="f3" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Petal Width</label>
+                            <input type="number" step="any" class="form-control" id="f4" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Predict
+                        </button>
+                    </form>
+
+                    <div class="alert alert-success mt-4 d-none" id="result">
+                        🌼 Prediction: <strong id="prediction-text"></strong>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById("predict-form").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const features = [
+        parseFloat(document.getElementById("f1").value),
+        parseFloat(document.getElementById("f2").value),
+        parseFloat(document.getElementById("f3").value),
+        parseFloat(document.getElementById("f4").value)
+    ];
+
+    const response = await fetch("/predict_iris", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ features: features })
+    });
+
+    const data = await response.json();
+
+    const resultDiv = document.getElementById("result");
+    const text = document.getElementById("prediction-text");
+
+    text.innerText = data.class_name;
+    resultDiv.classList.remove("d-none");
+});
+</script>
+
+</body>
+</html>
